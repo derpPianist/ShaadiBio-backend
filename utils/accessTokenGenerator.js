@@ -5,7 +5,7 @@ export const createAccessToken = (account) => {
     const payload = {
       sub: account.userId,
       email: account.email,
-      gender: account.gender,
+      profileCompleted: account.profileCompleted
     };
 
     const token = jwt.sign(payload, process.env.JWT_SECRET,{

@@ -8,6 +8,7 @@ import "./models/index.js";
 import cookieParser from "cookie-parser";
 import chalk from "chalk";
 import cors from 'cors'
+import passport from "./config/passport.js";
 
 const app = express();
 app.use(cors({
@@ -18,6 +19,7 @@ const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(passport.initialize())
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/v1", router);
 

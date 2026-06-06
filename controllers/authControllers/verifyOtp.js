@@ -61,6 +61,7 @@ export default async function verifyOtp(req, res) {
           gender: accountDetails.gender,
           date_of_birth: accountDetails.date_of_birth,
           city: accountDetails.city,
+          profileCompleted: true,
         };
 
         const createdAccount = await UserAccount.create(account);
@@ -139,9 +140,9 @@ export default async function verifyOtp(req, res) {
  * Flow of data in the function:
  *
  * 1. OTP and email are entered from the frontend
- * 2. Verified if an account exists with that email
+ * 2. Verified if an account exists with that email in otp model
  * 3. Verify the otp provided and the time of submission
- * 4. If all checks out, create an account, destroy the session, issue tokens
+ * 4. If all checks out, create an account, destroy the otp model entry, issue tokens, create a session
  * 5. on failure, return 400
  *
  */

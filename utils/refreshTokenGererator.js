@@ -4,7 +4,9 @@ export const createRefreshToken = (account) => {
   try {
     const payload = {
       sub: account.userId,
-      gender: account.gender,
+      email: account.email,
+      profileCompleted: account.profileCompleted,
+      timeStamp: account.timestamps
     };
 
     const token = jwt.sign(payload, process.env.JWT_REFRESH,{

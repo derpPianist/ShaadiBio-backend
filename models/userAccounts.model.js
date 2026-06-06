@@ -10,6 +10,10 @@ const UserAccount = sequelize.define(
       primaryKey: true,
       allowNull: false,
     },
+    googleId: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
     full_name: {
       type: DataTypes.TEXT,
       allowNull: false,
@@ -24,11 +28,11 @@ const UserAccount = sequelize.define(
     },
     password: {
       type: DataTypes.TEXT,
-      allowNull: false,
+      allowNull: true,
     },
     phone_number: {
       type: DataTypes.STRING,
-      allowNull: false,
+      allowNull: true,
       unique: true,
       validate: {
         is: /^[6-9]\d{9}$/,
@@ -36,15 +40,20 @@ const UserAccount = sequelize.define(
     },
     gender: {
       type: DataTypes.ENUM("male", "female"),
-      allowNull: false,
+      allowNull: true,
     },
     date_of_birth: {
       type: DataTypes.DATEONLY,
-      allowNull: false,
+      allowNull: true,
     },
     city:{
       type: DataTypes.STRING,
+      allowNull: true,
+    }, 
+    profileCompleted: {
+      type: DataTypes.BOOLEAN,
       allowNull: false,
+      defaultValue: false,
     }
   },
   {

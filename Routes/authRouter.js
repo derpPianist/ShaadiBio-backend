@@ -6,6 +6,9 @@ import logout from "../controllers/authControllers/logout.js";
 import { refreshToken } from "../controllers/authControllers/refreshToken.js";
 import verifyOtp from "../controllers/authControllers/verifyOtp.js";
 import resendOtp from "../controllers/authControllers/resendOtp.js";
+import passport from 'passport'
+import oauthHandler from "../controllers/authControllers/oauthHandler.js";
+import completeProfile from "../controllers/authControllers/completeProfile.js";
 
 const authRouter = Router()
 
@@ -37,6 +40,26 @@ authRouter.post('/logout', (req, res) => {
 
 authRouter.post('/refreshToken', (req, res) => {
     const response = refreshToken(req, res)
+    return response
+})
+
+authRouter.get(
+    "/login/federated/google", passport.authenticate("google", {scope: ['email', 'profile'], })
+);
+
+authRouter.get('/oauth2/redirect/google', 
+    passport.authenticate('google', {
+        session: false
+    }), async(req, res) => {
+        console.log(req.user)
+        const response = oauthHandler(req, res)
+        return response
+
+    }
+);
+
+authRouter.post('/complete-profile', async(req, res) => {
+    const response = completeProfile(req, res)
     return response
 })
 

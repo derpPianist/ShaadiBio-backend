@@ -4,6 +4,7 @@ import chalk from "chalk";
 
 export const authMiddleware = async (req, res, next) => {
   try {
+    // Extract the access token from the header
     const accessHeader = req.headers.authorization;
 
     if (!accessHeader) {
@@ -18,7 +19,7 @@ export const authMiddleware = async (req, res, next) => {
       return res.status(401).json({ message: "Token has been revoked" });
     }
 
-    // Verify and assign correctly
+    // Verify and extract the payload of userId, email, Gender
     const verifiedToken = jwt.verify(accessToken, process.env.JWT_SECRET);
 
     req.user = verifiedToken;
