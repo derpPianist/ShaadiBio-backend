@@ -1,4 +1,5 @@
 export const validatePhoneNumber = (phoneNumber) => {
+  console.log(phoneNumber)
   switch (true) {
     case !/^[6-9]\d{9}$/.test(phoneNumber):
       return {
