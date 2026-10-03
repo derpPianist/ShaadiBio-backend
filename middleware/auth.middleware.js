@@ -16,7 +16,8 @@ export const authMiddleware = async (req, res, next) => {
     // Check blacklist BEFORE verify
     const isBlacklisted = await redisClient.get(`bl_${accessToken}`);
     if (isBlacklisted) {
-      return res.status(401).json({ message: "Token has been revoked" });
+      chalk.redBright(console.log("from middleware: Request using revoked tokens"))
+      return res.status(401).json({ message: "Request using revoked tokens" });
     }
 
     // Verify and extract the payload of userId, email, Gender
@@ -29,8 +30,11 @@ export const authMiddleware = async (req, res, next) => {
 
   } catch (error) {
     if (error.name === "TokenExpiredError") {
+      chalk.yellow(console.log("from middleware: Token expired"))
       return res.status(401).json({ message: "Token expired" });
     }
+    console.log(chalk.bgRedBright("Error from middleware: ", error))
+    chalk.yellow(console.log("from middleware: Token invalid"))
     return res.status(401).json({ message: "Invalid token" });
   }
 };

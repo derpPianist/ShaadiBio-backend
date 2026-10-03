@@ -9,6 +9,8 @@ export const createProfile = async (req, res, imageUrl) => {
 
     console.log(chalk.blue("req.user: "), req.user);
 
+    console.log(chalk.blue("req.body in creteProfile controller: "), req.body);
+
     if (!userId) {
       return res.status(401).json({
         message: "Unauthorized: userId not found",
@@ -23,7 +25,7 @@ export const createProfile = async (req, res, imageUrl) => {
     }
 
     const requiredFields = [
-      "name",
+      "fullName",
       "gender",
       "DOB",
       "complexion",
@@ -31,6 +33,7 @@ export const createProfile = async (req, res, imageUrl) => {
       "education",
       "fathers_name",
       "fathers_occupation",
+      "income",
       "mothers_name",
       "mothers_occupation",
       "no_of_siblings",
@@ -55,7 +58,7 @@ export const createProfile = async (req, res, imageUrl) => {
 
     const newProfile = await profiles.create({
       userId: userId,
-      name: body.name,
+      name: body.fullName,
       gender: body.gender.toLowerCase(),
       DOB: body.DOB,
       complexion: body.complexion.toLowerCase(),
@@ -81,7 +84,7 @@ export const createProfile = async (req, res, imageUrl) => {
   } catch (error) {
     console.error("Error in creating profile: ", error);
     return res.status(500).json({
-      message: "Error in creating profile, pls try later",
+      message: "Error in creating profile, please try again later",
     });
   }
 };

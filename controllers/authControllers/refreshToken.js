@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import UserAccount from "../../models/userAccounts.model.js";
 import { createAccessToken } from "../../utils/accessTokenGenerator.js";
 import { createRefreshToken } from "../../utils/refreshTokenGererator.js";
+import chalk from "chalk";
 
 export const refreshToken = async (req, res) => {
   //Extract refresh token and do the checks for presence of token
@@ -11,7 +12,7 @@ export const refreshToken = async (req, res) => {
 
   if (!refreshToken) {
     return res.status(401).json({
-      message: "unauthorized user, user must ne logged in to use this function",
+      message: "unauthorized user, user must be logged in to use this function",
     });
   }
 
@@ -25,16 +26,19 @@ export const refreshToken = async (req, res) => {
     where: { hashed_token: hashedRefreshToken },
   });
 
+  // If token not found in db
   if (!blacklistedToken){
     return res.status(403).json({ message: "Token not recognised" }); //the req accessing this service will definitely have a refresh token
   }
 
+  // If token is blacklisted
   if (blacklistedToken.revoked === true) {
 
     await Refresh_Session.update(
         {revoked: true},
         {where: { userId: blacklistedToken.userId}} //cancel all sessions of the breached user
     )
+    console.log(chalk.redBright("Detected blacklisted refresh token, this incident will be reported. All seesions have been revoked"))
     return res.status(403).json({
       message:
         "Detected blacklisted refresh token, this incident will be reported. All seesions have been revoked",

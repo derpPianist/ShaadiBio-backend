@@ -39,7 +39,7 @@ const UserAccount = sequelize.define(
       },
     },
     gender: {
-      type: DataTypes.ENUM("male", "female"),
+      type: DataTypes.ENUM("male", "female", "other"),
       allowNull: true,
     },
     date_of_birth: {
