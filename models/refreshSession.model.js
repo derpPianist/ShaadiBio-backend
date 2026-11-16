@@ -25,6 +25,7 @@ const Refresh_Session = sequelize.define(
 
     hashed_token: {
       type: DataTypes.STRING,
+      unique: true, 
       allowNull: false,
     },
 

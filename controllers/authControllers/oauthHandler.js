@@ -21,6 +21,8 @@ export default async function oauthHandler(req, res) {
             const accessToken = createAccessToken(req.user)        
             const refreshToken = createRefreshToken(req.user)
 
+            console.log(chalk.blue("Issued token at login: "), chalk.bgMagenta(refreshToken)) //
+
             const tokenHash = crypto.createHash("sha256").update(refreshToken).digest("hex")
 
             const deviceIP = req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress || null

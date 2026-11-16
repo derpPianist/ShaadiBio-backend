@@ -16,46 +16,53 @@ export const refreshToken = async (req, res) => {
     });
   }
 
+  //check if the token itself is valid and not stale
+  let verifiedToken;
+
+  try {
+    verifiedToken = jwt.verify(refreshToken, process.env.JWT_REFRESH); //returns decoded payload
+  } catch (error) {
+      return res.status(401).json({
+        message: error.name === "TokenExpiredError" ? "Expired Token, please login again" : "Invalid token",
+      });    
+  }
+
   //Check our sessions db to see if the token is not blacklisted
+
+  //Convert to hash (used to find the session)
   const hashedRefreshToken = crypto
     .createHash("sha256")
     .update(refreshToken)
     .digest("hex");
 
-  const blacklistedToken = await Refresh_Session.findOne({
+
+
+  console.log(chalk.blue("Incoming refresh token:"), chalk.greenBright(refreshToken));
+  //Pull up the session details
+  const SessionDetails = await Refresh_Session.findOne({
     where: { hashed_token: hashedRefreshToken },
   });
 
   // If token not found in db
-  if (!blacklistedToken){
+  if (!SessionDetails){
     return res.status(403).json({ message: "Token not recognised" }); //the req accessing this service will definitely have a refresh token
   }
 
   // If token is blacklisted
-  if (blacklistedToken.revoked === true) {
+  if (SessionDetails.revoked === true) {
 
     await Refresh_Session.update(
-        {revoked: true},
-        {where: { userId: blacklistedToken.userId}} //cancel all sessions of the breached user
+      {revoked: true},
+      {where: { userId: SessionDetails.userId}} //cancel all sessions of the breached user
     )
+    
+    res.clearCookie("refreshToken");
+
     console.log(chalk.redBright("Detected blacklisted refresh token, this incident will be reported. All seesions have been revoked"))
     return res.status(403).json({
       message:
-        "Detected blacklisted refresh token, this incident will be reported. All seesions have been revoked",
+        "Detected blacklisted refresh token, this incident will be reported. All sessions have been revoked",
     });
-  }
-
-  //check if the token itself is valid
-  let verifiedToken;
-
-  try {
-    verifiedToken = jwt.verify(refreshToken, process.env.JWT_REFRESH);
-  } catch (error) {
-    if (error.name === "TokenExpiredError") {
-      return res.status(401).json({
-        message: "Expired Token, please log in again",
-      });
-    }
   }
 
   // If our token passes all checks then we will blacklist it now
@@ -77,6 +84,8 @@ export const refreshToken = async (req, res) => {
 
   const newAccessToken = await createAccessToken(account);
   const newRefreshToken = await createRefreshToken(account);
+
+  console.log(chalk.blue("New refresh token: "), chalk.yellow(newRefreshToken));
 
   const newHashedRefreshToken = crypto
     .createHash("sha256")

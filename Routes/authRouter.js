@@ -9,6 +9,9 @@ import resendOtp from "../controllers/authControllers/resendOtp.js";
 import passport from 'passport'
 import oauthHandler from "../controllers/authControllers/oauthHandler.js";
 import completeProfile from "../controllers/authControllers/completeProfile.js";
+import { findUserAndSendOTP } from "../controllers/authControllers/findUserAndSendOTP.js";
+import { authenticateUserForPasswordChange } from "../controllers/authControllers/authenticateUserForPasswordChange.js";
+import { resetPassword } from "../controllers/authControllers/resetPassword.js";
 
 const authRouter = Router()
 
@@ -60,6 +63,21 @@ authRouter.get('/oauth2/redirect/google',
 
 authRouter.post('/complete-profile', async(req, res) => {
     const response = completeProfile(req, res)
+    return response
+})
+
+authRouter.post('/find-user-existence-for-pwReset-then-send-otp', async(req, res) => {
+    const response = findUserAndSendOTP(req, res);
+    return response
+})
+
+authRouter.post('/password-reset-otp-verification', async(req, res) => {
+    const response = authenticateUserForPasswordChange(req, res);
+    return response
+})
+
+authRouter.post('/reset-password-in-db', async(req, res) => {
+    const response = resetPassword(req, res);
     return response
 })
 

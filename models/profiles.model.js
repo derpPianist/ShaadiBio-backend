@@ -32,20 +32,34 @@ const profiles = sequelize.define(
       type: DataTypes.DATEONLY,
       allowNull: false,
     },
+    timeOfBirth: { //New Field
+      type: DataTypes.TIME, 
+      allowNull: true, 
+    },
     complexion: {
       type: DataTypes.ENUM("fair", "wheatish", "dusky", "dark"),
-      allowNull: false,
+      allowNull: true,
+    },
+    height: { // New Field
+      type: DataTypes.STRING(10),
+      allowNull: true,
     },
     occupation: {
       type: DataTypes.STRING,
       allowNull: false,
     },
     income: {
-      type: DataTypes.ENUM("0-5L", "5-10L", "10-20L", "20-50L", "50L+", "Not Disclosed"),
+      type: DataTypes.ENUM("0-5L", "5-10L", "10-20L", "20-50L", "50L+"),
       allowNull: true,
     },
     education: {
-      type: DataTypes.ENUM("Matriculation", "Higher-Secondary", "Graduate", "Post-Graduate", "PhD"),
+      type: DataTypes.ENUM(
+        "Matriculation",
+        "Higher-Secondary",
+        "Graduate",
+        "Post-Graduate",
+        "PhD",
+      ),
       allowNull: false,
     },
     fathers_name: {
@@ -65,7 +79,7 @@ const profiles = sequelize.define(
       allowNull: true,
     },
     no_of_siblings: {
-      type: DataTypes.ENUM("0", '1', '2', '3', '4', '5', '5+'),
+      type: DataTypes.ENUM("0", "1", "2", "3", "4", "5", "5+"),
       allowNull: true,
     },
     contact_person: {

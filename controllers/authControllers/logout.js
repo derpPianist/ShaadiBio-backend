@@ -26,6 +26,12 @@ export default async function logout(req, res) {
       });
     }
 
+    if(!accessToken || accessToken === ' '){
+      return res.status(401).json({
+        message: "Authorization header missing"
+      })
+    }
+
     const decodedAccessToken = jwt.decode(accessToken);
 
     if (!decodedAccessToken) {

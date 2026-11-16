@@ -25,7 +25,7 @@ app.use("/api/v1", router);
 
 try {
   await connectDB();
-  await sequelize.sync();
+  await sequelize.sync({});
   await createRedisConnection();
 
   app.listen(PORT, () => {

@@ -13,11 +13,17 @@ export const authMiddleware = async (req, res, next) => {
 
     const accessToken = accessHeader.split(" ")[1];
 
+    //Check if tokens are not blank / null / blank line
+    if(!accessToken || accessToken === ' '){
+      console.log(chalk.red("Token is Invalid"));
+      return res.status(401).json({message: "Token is Invalid"}); ///
+    }
+
     // Check blacklist BEFORE verify
     const isBlacklisted = await redisClient.get(`bl_${accessToken}`);
     if (isBlacklisted) {
       chalk.redBright(console.log("from middleware: Request using revoked tokens"))
-      return res.status(401).json({ message: "Request using revoked tokens" });
+      return res.status(403).json({ message: "Request using revoked tokens" });
     }
 
     // Verify and extract the payload of userId, email, Gender

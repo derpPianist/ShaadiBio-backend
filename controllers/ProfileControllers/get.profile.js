@@ -26,7 +26,7 @@ export const getProfile = async(req, res) => {
             }
         })
 
-        console.log("list of profiles: ", userProfiles);
+        ///console.log("list of profiles: ", userProfiles);
 
         return res.status(200).json({
             message: "Success", 
