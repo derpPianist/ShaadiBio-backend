@@ -4,6 +4,9 @@ import UserAccount from "../../models/userAccounts.model.js";
 
 export const createProfile = async (req, res, imageUrl) => {
   try {
+
+    console.log("req.body: ", req.body);
+    
     const body = req.body;
     const userId = req.user?.sub;
 
@@ -28,8 +31,8 @@ export const createProfile = async (req, res, imageUrl) => {
       "fullName",
       "gender",
       "DOB",
-      "time of birth", 
-      "height", 
+      // "time of birth", 
+      // "height", 
       "complexion",
       "occupation",
       "education",
@@ -63,8 +66,8 @@ export const createProfile = async (req, res, imageUrl) => {
       name: body.fullName,
       gender: body.gender.toLowerCase(),
       DOB: body.DOB,
-      height: body.height, 
-      timeOfBirth: body.timeOfBirth, 
+      // height: body.height, 
+      // timeOfBirth: body.timeOfBirth, 
       complexion: body.complexion.toLowerCase(),
       occupation: body.occupation,
       income: body.income || null,

@@ -32,18 +32,18 @@ const profiles = sequelize.define(
       type: DataTypes.DATEONLY,
       allowNull: false,
     },
-    timeOfBirth: { //New Field
-      type: DataTypes.TIME, 
-      allowNull: true, 
-    },
+    // timeOfBirth: { //New Field
+    //   type: DataTypes.TIME, 
+    //   allowNull: true, 
+    // },
     complexion: {
       type: DataTypes.ENUM("fair", "wheatish", "dusky", "dark"),
       allowNull: true,
     },
-    height: { // New Field
-      type: DataTypes.STRING(10),
-      allowNull: true,
-    },
+    // height: { // New Field
+    //   type: DataTypes.STRING(10),
+    //   allowNull: true,
+    // },
     occupation: {
       type: DataTypes.STRING,
       allowNull: false,
